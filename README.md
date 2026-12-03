@@ -36,7 +36,18 @@
 `TRHjr9TrMWtdQxrH72bCg5LJ2XQU9PkQEL`
 
 ### 💠 Litecoin (LTC)
-`ltc1qdapm3c45s6dngspmvh9wen52ymf7mt5hcyxkfm`
+`ltc1qdapm3c45s6dngspmvhwen52ymf7mt5hcyxkfm`
+
+> در پنل ادمین، حدود هر **۵ روز** یک دیالوگ یادآوری دونیت نمایش داده می‌شود. از منوی کناری هم می‌توانید «حمایت از پروژه» را دستی باز کنید.
+
+---
+
+## وضعیت فعلی (Open Source)
+
+- سورس کامل Flutter Web برای پنل مدیریت
+- بدون قفل لایسنس در UI
+- قابل اجرا با `flutter run` یا بیلد داخل `docker compose` هسته
+- یادآوری حمایت مالی داخل پنل برای ادامهٔ توسعه
 
 ---
 
@@ -60,10 +71,11 @@
 
 | ابزار | نسخه |
 |--------|------|
-| Flutter SDK | 3.6+ |
-| Dart SDK | ^3.6.1 |
+| Flutter SDK | 3.6+ (lock ممکن است نسخهٔ جدیدتر بخواهد) |
+| Dart SDK | >=3.6.1 <4.0.0 |
 | Chrome (برای Web) | — |
 | Git | — |
+| هسته Laravel | 12.x (`telegram-vpn-seller-bot-v2`) |
 
 **الزامی:** هستهٔ Laravel باید نصب و در حال اجرا باشد:
 [telegram-vpn-seller-bot-v2](https://github.com/rezahajrahimi/telegram-vpn-seller-bot-v2)
@@ -77,7 +89,7 @@
 اگر از [install.sh](https://github.com/rezahajrahimi/powerps-core-scripts) استفاده می‌کنید، وب‌اپ و هسته با هم نصب می‌شوند و `BASE_URL` در `assets/.env` خودکار تنظیم می‌گردد.
 
 ```sh
-sudo bash -c "$(curl -sL https://raw.githubusercontent.com/rezahajrahimi/powerps-core-scripts/refs/heads/main/install.sh)" @ install
+sudo bash -c "$(curl -sL https://raw.githubusercontent.com/rezahajrahimi/powerps-core-scripts/refs/heads/main/install.sh)"
 ```
 
 ### روش ۲ — آپلود بیلد Web
@@ -174,7 +186,19 @@ flutter build web --release
 
 خروجی در `build/web/` قرار می‌گیرد.
 
-### انتشار با اسکریپت داخلی
+### انتشار خودکار (پیشنهادی)
+
+با هر push به `main` در این مخزن، GitHub Actions بیلد web را می‌گیرد و به مخزن [`powerps-webapp`](https://github.com/rezahajrahimi/powerps-webapp) push می‌کند. سرور تولید با `install.sh` (نصب/به‌روزرسانی) همان مخزن را pull می‌کند — روی سرور Flutter لازم نیست.
+
+یک‌بار در Settings → Secrets مخزن `power_ps_front_3` این secret را بگذارید:
+
+| Secret | مقدار |
+|--------|--------|
+| `WEBAPP_DEPLOY_TOKEN` | Personal Access Token (classic) با دسترسی `repo` روی `powerps-webapp` |
+
+بعد از آن می‌توانید از Actions → **Publish WebApp** هم دستی اجرا کنید (`workflow_dispatch`).
+
+### انتشار دستی (لوکال)
 
 ```sh
 # بیلد + آماده‌سازی dist/powerps-webapp
@@ -194,14 +218,14 @@ flutter build web --release
 ```
 lib/
 ├── main.dart              # نقطهٔ ورود، Providerها، مسیریابی
-├── helper/                # Dio، env، shared preferences
+├── helper/                # Dio، env، shared preferences، donation
 ├── models/                # مدل‌های داده
 ├── provider/              # State management (Provider)
 ├── repositories/          # فراخوانی API
 ├── screens/
 │   └── admin_screen/      # داشبورد، کاربران، تراکنش‌ها، تنظیمات
 ├── styles/                # تم و استایل
-└── widgets/               # کامپوننت‌های مشترک
+└── widgets/               # کامپوننت‌های مشترک (از جمله donation_dialog)
 
 assets/
 ├── .env                   # BASE_URL (در git نادیده گرفته می‌شود)

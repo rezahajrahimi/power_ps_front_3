@@ -8,6 +8,7 @@ import 'package:powerps/provider/app_info_provider.dart';
 import 'package:powerps/repositories/authenticatiom_repository.dart';
 import 'package:powerps/repositories/general_repository.dart';
 import 'package:powerps/styles/app_theme.dart';
+import 'package:powerps/widgets/public/donation_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -137,6 +138,14 @@ class _SideMenuState extends State<SideMenu> {
             isSelected: widget.currentPage == "تنظیمات" ? true : false,
             press: () {
               _callBack("settings");
+            },
+          ),
+          DrawerListTileV4(
+            title: "حمایت از پروژه",
+            icon: Icons.favorite,
+            isSelected: false,
+            press: () {
+              showDonationDialog(context, markAsShown: false);
             },
           ),
           DrawerListTileV4(
