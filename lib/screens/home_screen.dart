@@ -15,6 +15,7 @@ import 'package:powerps/screens/admin_screen/reports/resports_screen.dart';
 import 'package:powerps/repositories/authenticatiom_repository.dart';
 import 'package:powerps/screens/agent_screen/agent_dashboard_screen.dart';
 import 'package:powerps/screens/user_screens/user_dashboard_screen.dart';
+import 'package:powerps/widgets/public/donation_dialog.dart';
 import 'package:powerps/widgets/public/header_widget.dart';
 import 'package:powerps/widgets/public/side_menu.dart';
 import 'package:flutter/material.dart';
@@ -57,6 +58,9 @@ class _HomeScreenState extends State<HomeScreen>
     loggedUSer =
         Provider.of<AuthChangeController>(context, listen: false).getUser();
     _fillData();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _maybePromptDonation();
+    });
   }
 
   @override
@@ -290,6 +294,7 @@ class _HomeScreenState extends State<HomeScreen>
           loggedUSer = Provider.of<AuthChangeController>(context, listen: false)
               .getUser();
         });
+        _maybePromptDonation();
       } else {
         logOut().then((value) {
           if (!mounted) return;
@@ -304,5 +309,11 @@ class _HomeScreenState extends State<HomeScreen>
         });
       }
     });
+  }
+
+  Future<void> _maybePromptDonation() async {
+    if (!mounted) return;
+    if (loggedUSer.role != 'admin') return;
+    await maybeShowDonationPrompt(context);
   }
 }
