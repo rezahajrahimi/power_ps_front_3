@@ -14,7 +14,12 @@ String _normalizeUrl(String url) {
   var u = url.trim();
   if (u.endsWith("/")) u = u.substring(0, u.length - 1);
   if (!u.startsWith('http://') && !u.startsWith('https://')) {
-    u = 'http://$u';
+    // Prefer HTTPS for production-like hosts; keep localhost on HTTP.
+    final isLocal = u.startsWith('localhost') ||
+        u.startsWith('127.0.0.1') ||
+        u.startsWith('10.') ||
+        u.startsWith('192.168.');
+    u = '${isLocal ? 'http' : 'https'}://$u';
   }
   return u;
 }
@@ -72,11 +77,10 @@ class GenaralApi {
     headers: {'accept': 'application/json', 'content-type': 'application/json'},
     responseType: ResponseType.json,
     followRedirects: false,
-    validateStatus: (status) {
-      return status! < 500;
-    },
+    // Only 2xx are success — callers must handle DioException for 4xx/5xx.
+    validateStatus: (status) => status != null && status >= 200 && status < 300,
     connectTimeout: const Duration(seconds: 30),
-    receiveTimeout: const Duration(seconds: 300),
+    receiveTimeout: const Duration(seconds: 120),
   );
   static Dio dio = Dio(_baseOptions);
 

@@ -67,18 +67,17 @@ class MyApp extends StatelessWidget {
               builder: EasyLoading.init(),
               title: appInfoProvider.displayTitle,
               onGenerateRoute: (setting) {
-                if (setting.name!.contains("/login/")) {
-                  String url =
-                      setting.name!.substring(setting.name!.indexOf("login/"));
-                  var inputs = url.split("/");
-                  // print(inputs);
-
-                  // print("acc: ${inputs[1].trim()} pass: ${inputs[2].trim()}");
+                // Prefill account id only — never put passwords in the URL.
+                if (setting.name != null &&
+                    setting.name!.contains('/login/')) {
+                  final url = setting.name!
+                      .substring(setting.name!.indexOf('login/'));
+                  final inputs = url.split('/');
+                  final accountId =
+                      inputs.length > 1 ? inputs[1].trim() : '0';
                   return MaterialPageRoute(
-                      builder: (_) => LoginScreen(
-                            accountID: inputs[1],
-                            password: inputs[2],
-                          ));
+                    builder: (_) => LoginScreen(accountID: accountId),
+                  );
                 }
 
                 return null;

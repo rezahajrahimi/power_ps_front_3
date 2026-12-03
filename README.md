@@ -157,6 +157,15 @@ flutter run -d web-server --web-port 8080
 
 ---
 
+## Docker
+
+از مخزن هسته (`telegram-vpn-seller-bot-v2`) با `docker compose up` وب‌اپ هم بیلد می‌شود، یا جداگانه:
+
+```sh
+docker build -t powerps-webapp --build-arg BASE_URL=http://localhost:8088 .
+docker run --rm -p 8089:80 powerps-webapp
+```
+
 ## بیلد Release
 
 ```sh

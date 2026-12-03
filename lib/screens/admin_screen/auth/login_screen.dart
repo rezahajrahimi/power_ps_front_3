@@ -11,9 +11,8 @@ import 'package:powerps/repositories/authenticatiom_repository.dart';
 import 'package:powerps/styles/app_theme.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key, this.accountID = "0", this.password = "0"});
+  const LoginScreen({super.key, this.accountID = "0"});
   final String accountID;
-  final String password;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -44,7 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
   void initState() {
     // _fillProjectInfo();
     if (widget.accountID != "0") {
-      _autoLogin();
+      _prefillAccountId();
     }
     super.initState();
   }
@@ -487,13 +486,10 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  void _autoLogin() async {
+  void _prefillAccountId() {
     setStateIfMounted(() {
       accountID = widget.accountID;
-      password = widget.password;
     });
-
-    _login();
   }
 
   _showSetBaseUrlDialog(BuildContext context) {

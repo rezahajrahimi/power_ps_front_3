@@ -47,3 +47,6 @@ app.*.map.json
 
 # Ignore keystore properties that contain secrets
 key.properties
+
+# Runtime env (use tools/assets-dotenv.template)
+assets/.env

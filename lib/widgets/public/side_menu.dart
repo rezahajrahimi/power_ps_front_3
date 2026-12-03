@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:powerps/helper/license_helper.dart';
 import 'package:powerps/helper/public.dart';
 import 'package:powerps/helper/shared_prefrencess.dart';
 import 'package:powerps/models/user_model.dart';
@@ -368,27 +369,8 @@ class _SideMenuState extends State<SideMenu> {
 
   void _fillProjectInfo() async {
     await getLicenseType().then((value) {
-      if (value.isNotEmpty) {
-        switch (value.toUpperCase()) {
-          case "TRIAL":
-            _licennseType = "آزمایشی";
-            break;
-          case "FREE":
-            _licennseType = "برنز";
-            break;
-          case "BORONZE":
-            _licennseType = "برنز";
-            break;
-          case "SILVER":
-            _licennseType = "نقره‌ای";
-            break;
-          case "GOLD":
-            _licennseType = "طلایی";
-            break;
-          default:
-            _licennseType = "آزمایشی";
-        }
-      }
+      // Open source: always present as unlocked gold.
+      _licennseType = LicenseHelper.displayName(value.isEmpty ? 'gold' : value);
       if (!mounted) return;
       setState(() {
         _showLicenseData = true;

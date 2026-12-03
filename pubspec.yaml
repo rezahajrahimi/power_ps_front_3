@@ -1,10 +1,10 @@
 name: powerps
 description: "Best soloution for selling v2ray vpn by telegram with advanced tools."
 publish_to: 'none'
-version: 9.5.5
+version: 9.6.5
 
 environment:
-  sdk: ^3.6.1
+  sdk: '>=3.6.1 <4.0.0'
 
 dependencies:
   dio: ^5.2.1+1
